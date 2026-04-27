@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Waste Disposal | Incineration & Recycling | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --b1-color: #e6b422;
+            --b2-color: #2c9c6e;
+            --c1-color: #d45c8c;
+            --c2-color: #9b59b6;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        
+        .reading-section {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            border-right: 1px solid #e6edf4;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.02);
+        }
+        
+        .quiz-section {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #e9edf2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        
+        h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        h1 i { color: #2c7da0; font-size: 1.6rem; }
+        .subtitle {
+            font-size: 0.75rem;
+            font-style: italic;
+            color: #5b7a9a;
+            margin-bottom: 0;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            color: #1f5068;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        
+        .drop-slot-passage {
+            background: #f8f9fc;
+            border: 2px dashed #b9c4cf;
+            border-radius: 20px;
+            min-width: 200px;
+            max-width: 100%;
+            text-align: left;
+            padding: 6px 12px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #2c5a6e;
+            transition: 0.1s;
+            margin-left: 8px;
+            display: inline-block;
+            cursor: pointer;
+            line-height: 1.4;
+            white-space: normal;
+            word-break: break-word;
+        }
+        .drop-slot-passage.drag-over { background: #e0f0e8; border-color: var(--b2-color); }
+        .drop-slot-passage.filled { background: #e6f4ea; border: 2px solid var(--b2-color); color: #1f5e3a; cursor: grab; }
+        .drop-slot-passage.filled:active { cursor: grabbing; }
+        
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            font-size: 0.7rem;
+        }
+        .vocab-table th {
+            background: #1f3e48;
+            color: white;
+            padding: 10px 8px;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+        .vocab-table td {
+            padding: 8px 8px;
+            border-bottom: 1px solid #eef2f8;
+            font-size: 0.7rem;
+        }
+        .level-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.55rem;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+        
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+        .headings-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            background: #fefaf0;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #ffe1b3;
+            min-height: 70px;
+        }
+        .heading-drag {
+            background: white;
+            border: 2px solid var(--b2-color);
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: grab;
+            user-select: none;
+            transition: 0.1s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            white-space: nowrap;
+            display: inline-block;
+        }
+        .heading-drag:active { cursor: grabbing; }
+        .heading-drag.dragging { opacity: 0.4; }
+        
+        .people-match-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8rem 0;
+        }
+        .people-match-table td {
+            padding: 10px 6px;
+            border-bottom: 1px solid #e9edf2;
+            vertical-align: middle;
+            font-size: 0.75rem;
+        }
+        .people-match-table td:first-child { font-weight: 600; width: 35%; }
+        .people-match-table select {
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.7rem;
+        }
+        
+        .summary-input {
+            display: inline-block;
+            width: 120px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .summary-input input:focus { border-color: #2c9c6e; outline: none; box-shadow: 0 0 0 2px rgba(44,156,110,0.2); }
+        
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-submit:hover { background: #1f5e7e; transform: translateY(-1px); }
+        .btn-submit:disabled { background: #b9cfdf; cursor: not-allowed; transform: none; }
+        
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-area span { font-size: 0.85rem; font-weight: 500; }
+        #scoreDisplay {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover { background: #e6edf4; }
+        
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show { display: block; }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        @media (max-width: 950px) {
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+            body { overflow: auto; height: auto; }
+            .dashboard { height: auto; }
+        }
+        @media (max-width: 600px) {
+            .heading-drag { white-space: normal; }
+            .drop-slot-passage { min-width: 150px; }
+            .summary-input { width: 90px; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-trash-alt"></i> Solving the problem of waste disposal</h1>
+            <div class="subtitle">With the amount of rubbish being produced around the world increasing, Mark Rowe asks whether a new generation of incineration plants can help to solve the problem.</div>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 6 paragraphs (A-F)</span>
+            </div>
+        </div>
+
+        <!-- Paragraph A (No vocabulary highlights) -->
+        <div class="para-with-drop" id="para-A">
+            <div class="para-label">A</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="14" id="drop-14"></span>
+                <p>For many years, burning rubbish has been portrayed as the lazy option when it comes to dealing with the problem of waste disposal, since it sends toxic fumes into the air and appears to support a consumerist, throwaway society. Norway, however, appears to be burning its way through a sizable chunk of Europe's municipal waste, using the heat created by this process to warm and power homes in many of its cities. Norway isn't alone: Germany, Sweden, Belgium and the Netherlands all burn significant quantities of rubbish, and across Europe there are 420 plants burning municipal waste. With Europe dumping 150 million tonnes of rubbish into landfill every year, there would seem to be a limitless supply.</p>
+            </div>
+        </div>
+        <!-- Paragraph B -->
+        <div class="para-with-drop" id="para-B">
+            <div class="para-label">B</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="15" id="drop-15"></span>
+                <p>Those who support burning waste say that a new generation of incinerators has made it a more attractive option. Filters and scrubbing mechanisms now capture harmful substances such as mercury, hydrochloric acid and heavy metals. According to Ted Michaels, president of the US-based Energy Recovery Centre, 'There has been constant evolution in combustion engineering and emissions-control technology, and the output from these facilities is now minuscule.' Above all, however, Advocates say that incineration is the only way of preventing the long-term impacts of landfill. In ten years' time, says the World Bank, humans will be generating 2.2 billion tonnes of solid waste per year. Advocates see incineration as a practical way to deal swiftly with an immediate problem.</p>
+            </div>
+        </div>
+        <!-- Paragraph C -->
+        <div class="para-with-drop" id="para-C">
+            <div class="para-label">C</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="16" id="drop-16"></span>
+                <p>Levels of waste generation vary hugely around the world. 'It's a problem for the developed nations,' says Joergen Fenhann, a senior scientist working with the UN Environment Programme in Denmark. 'The more you develop, the more you produce, buy and throw away.' But the growth of incineration hasn't been universally welcomed. Lars Haltbrekken, chairman of Friends of the Earth in Norway, is concerned that incineration plants appear to generate demand for their services. 'The problem in Norway,' he explains, 'is that we have built too many waste-burning factories. So we've ended up importing waste from other countries. If you look at this in a very small perspective, it is, of course, better for the climate to burn rubbish from the UK rather than leave it in landfill there,' he continues. 'But in a broader perspective, it's a lazy way of getting rid of waste; you don't stimulate the goals of reducing, reusing and recycling.'</p>
+            </div>
+        </div>
+        <!-- Paragraph D -->
+        <div class="para-with-drop" id="para-D">
+            <div class="para-label">D</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="17" id="drop-17"></span>
+                <p>Incineration is also at odds with EU policy, which promotes a 'recycling hierarchy': ideally, we simply produce less waste in the first place; failing that, we reuse objects more; the next step is recycling; only then should we consider incineration, while dumping in landfill is the last resort. Dealing with the problem of waste disposal involves tracing the whole process that took the material from its inception to landfill. We used to call this the 'cradle to grave' life cycle; now, the talk is of 'cradle to cradle' and an even more comprehensive concept known as 'zero waste'. 'The philosophy of cradle to cradle is about designing products that are actually good for the environment at the end of their life,' says Joan Marc Simon, European spokesman for the environmental movement GAIA. 'You design a bottle that contains no toxins, is fully recyclable and requires the minimum amount of energy to be produced.' As Simon points out, however, without the right mechanisms in place 'nothing guarantees that this bottle will end up being properly collected and treated in the appropriate recycling facility'.</p>
+            </div>
+        </div>
+        <!-- Paragraph E -->
+        <div class="para-with-drop" id="para-E">
+            <div class="para-label">E</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="18" id="drop-18"></span>
+                <p>Tim Burns, policy manager at Keep Britain Tidy, says, 'In the UK alone, people waste £10 billion of food every year. You can argue about composting that, or not buying it in the first place — if you do that, then that's money the retailers don't get, so it's not always clear-cut. The implications of zero waste are that we're going to have to take a good long look at those well-stocked supermarket shelves, too. 'Supermarkets keep their shelves stocked even when demand isn't there, which means they have to pay to dispose of a lot of food, says Burns. 'But that cost is less to them than the cost in brand damage of having empty shelves.'</p>
+            </div>
+        </div>
+        <!-- Paragraph F -->
+        <div class="para-with-drop" id="para-F">
+            <div class="para-label">F</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="19" id="drop-19"></span>
+                <p>Recent history and changes in trends in recycling suggest that we should be prepared for unexpected developments. 'If someone back in the 1980s had suggested what waste would be like now, they would be completely wrong,' says Richard Fisher, a PhD researcher at Cranfield University. 'Consumerism has developed at a pace we never expected. Nobody would have said there would be so much electronic waste. But recycling has grown, too — ten years ago nobody would have predicted today's levels of recycling.' But he points out that the need to reduce waste is still a difficult message to sell to consumers. He suggests that what people are really concerned about is their loved ones and the future they face. 'Perhaps we can align the environmental message to these deep-seated values,' he says. 'We need to look at whether it's business that drives consumers or the other way around. You need government to play a leadership role, whereas countries such as the UK seem to be stepping away from the environment in pursuit of short-term economic goals.'</p>
+            </div>
+        </div>
+
+        <!-- VOCABULARY TABLE (reference only) -->
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>📖 Word/Phrase</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonyms</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // Vocabulary data (for reference table, no inline highlights)
+    const vocabulary = [
+        { w: "portrayed", lvl: "b2", en: "depicted or described", vn: "mô tả, miêu tả", syn: "depicted, represented, characterized", ipa: "/pɔːˈtreɪd/", context: "burning rubbish portrayed as lazy option" },
+        { w: "waste disposal", lvl: "b2", en: "management of waste materials", vn: "xử lý chất thải", syn: "waste management, refuse disposal", ipa: "/weɪst dɪˈspəʊzəl/", context: "dealing with waste disposal" },
+        { w: "toxic fumes", lvl: "c1", en: "poisonous gases", vn: "khí độc", syn: "poisonous vapors, harmful emissions", ipa: "/ˈtɒksɪk fjuːmz/", context: "sends toxic fumes into air" },
+        { w: "consumerist", lvl: "c1", en: "relating to excessive consumption", vn: "chủ nghĩa tiêu dùng", syn: "materialistic, consumption-driven", ipa: "/kənˈsjuːmərɪst/", context: "consumerist, throwaway society" },
+        { w: "throwaway society", lvl: "c1", en: "culture of disposable products", vn: "xã hội dùng một lần", syn: "disposable culture", ipa: "/ˈθrəʊəweɪ səˈsaɪəti/", context: "throwaway society" },
+        { w: "sizable", lvl: "b2", en: "fairly large", vn: "khá lớn", syn: "large, considerable", ipa: "/ˈsaɪzəbəl/", context: "a sizable chunk" },
+        { w: "chunk", lvl: "b2", en: "a large piece", vn: "phần lớn", syn: "lump, block, portion", ipa: "/tʃʌŋk/", context: "sizable chunk" },
+        { w: "municipal", lvl: "b2", en: "relating to a city", vn: "thuộc thành phố", syn: "city, civic, urban", ipa: "/mjuːˈnɪsɪpəl/", context: "municipal waste" },
+        { w: "dumping", lvl: "b2", en: "disposing carelessly", vn: "đổ bỏ", syn: "discarding, disposing", ipa: "/ˈdʌmpɪŋ/", context: "Europe dumping" },
+        { w: "landfill", lvl: "b2", en: "burying waste", vn: "bãi chôn lấp", syn: "dump, refuse site", ipa: "/ˈlændfɪl/", context: "dumping into landfill" },
+        { w: "generation", lvl: "b2", en: "production", vn: "sự tạo ra", syn: "production, creation", ipa: "/ˌdʒenəˈreɪʃən/", context: "new generation" },
+        { w: "incinerators", lvl: "b2", en: "furnaces for burning waste", vn: "lò đốt rác", syn: "burners, waste combustors", ipa: "/ɪnˈsɪnəreɪtəz/", context: "new generation of incinerators" },
+        { w: "Filters", lvl: "b2", en: "devices that remove impurities", vn: "bộ lọc", syn: "strainers, purifiers", ipa: "/ˈfɪltəz/", context: "Filters capture harmful substances" },
+        { w: "scrubbing mechanisms", lvl: "b2", en: "systems for purifying emissions", vn: "cơ chế lọc khí", syn: "gas scrubbers", ipa: "/ˈskrʌbɪŋ ˈmekənɪzəmz/", context: "scrubbing mechanisms capture" },
+        { w: "capture", lvl: "b2", en: "take and hold", vn: "thu giữ", syn: "trap, catch, seize", ipa: "/ˈkæptʃər/", context: "Filters capture harmful substances" },
+        { w: "substances", lvl: "b2", en: "materials", vn: "chất", syn: "materials, compounds", ipa: "/ˈsʌbstənsɪz/", context: "harmful substances" },
+        { w: "constant evolution", lvl: "c1", en: "continuous development", vn: "tiến hóa không ngừng", syn: "continuous progress", ipa: "/ˈkɒnstənt ˌiːvəˈluːʃən/", context: "constant evolution in combustion engineering" },
+        { w: "combustion engineering", lvl: "c1", en: "technology of burning", vn: "kỹ thuật đốt cháy", syn: "burning technology", ipa: "/kəmˈbʌstʃən ˌendʒɪˈnɪərɪŋ/", context: "evolution in combustion engineering" },
+        { w: "emissions", lvl: "c1", en: "gases released", vn: "khí thải", syn: "discharges, exhausts", ipa: "/ɪˈmɪʃənz/", context: "emissions-control technology" },
+        { w: "minuscule", lvl: "c1", en: "extremely small", vn: "cực kỳ nhỏ", syn: "tiny, minute", ipa: "/ˈmɪnəskjuːl/", context: "output is now minuscule" },
+        { w: "Advocates", lvl: "b2", en: "supporters", vn: "người ủng hộ", syn: "proponents, backers", ipa: "/ˈædvəkəts/", context: "Advocates see incineration" },
+        { w: "incineration", lvl: "b2", en: "burning of waste", vn: "đốt rác", syn: "burning, combustion", ipa: "/ɪnˌsɪnəˈreɪʃən/", context: "incineration is the only way" }
+    ];
+
+    const tbodyElem = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const badge = `<span class="level-badge" style="background:var(--${item.lvl}-color);color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbodyElem.innerHTML += `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${badge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    // Quiz logic
+    const correctMap = { q14: "iv", q15: "vii", q16: "vi", q17: "i", q18: "v", q19: "ii", q20: "F", q21: "C", q22: "D", q23: "G", q24: "electronic", q25: "business", q26: "government" };
+    let user = { q14:"",q15:"",q16:"",q17:"",q18:"",q19:"", q20:"",q21:"",q22:"",q23:"", q24:"",q25:"",q26:"" };
+    let submitted = false;
+    const headingFullTexts = [ { numeral: "i", text: "i New terminology reflecting changing attitudes to waste disposal" }, { numeral: "ii", text: "ii Fundamental changes in behaviour in the past and future" }, { numeral: "iii", text: "iii Ways of rewarding the public for recycling" }, { numeral: "iv", text: "iv A surprising approach to waste disposal by several countries" }, { numeral: "v", text: "v Difficult choices for individuals and businesses" }, { numeral: "vi", text: "vi Arguments against incineration from a country that uses it" }, { numeral: "vii", text: "vii A number of justifications for the use of incineration" } ];
+    const opinionLetters = ["A","B","C","D","E","F","G"];
+    const opinionFull = [ "A  Incineration does not encourage responsible attitudes to waste disposal.", "B  Recycling can sometimes create serious problems for the future.", "C  Greater consumerism leads to higher levels of waste.", "D  Proper systems are needed for the recycling of environmentally-friendly products.", "E  Landfill is better for the environment than incineration.", "F  Incineration of waste is now relatively harmless to the environment.", "G  Efforts to reduce waste may affect profits for some types of companies." ];
+
+    let dragHeadingNumeral = null;
+    function onDragStart(e) { 
+        const card = e.target.closest('.heading-drag'); 
+        if(card) { 
+            dragHeadingNumeral = card.getAttribute('data-heading-num'); 
+            e.dataTransfer.setData("text/plain", dragHeadingNumeral); 
+            card.classList.add('dragging'); 
+            return; 
+        } 
+        const dropSlot = e.target.closest('.drop-slot-passage'); 
+        if(dropSlot && dropSlot.classList.contains('filled')) { 
+            const paraId = dropSlot.getAttribute('data-para'); 
+            const headingNum = user[`q${paraId}`]; 
+            if(headingNum) { 
+                dragHeadingNumeral = headingNum; 
+                e.dataTransfer.setData("text/plain", headingNum); 
+                e.target.classList.add('dragging'); 
+            } 
+        } 
+    }
+    function onDragEnd(e) { 
+        const card = e.target.closest('.heading-drag'); 
+        if(card) card.classList.remove('dragging'); 
+        const dropSlot = e.target.closest('.drop-slot-passage'); 
+        if(dropSlot) dropSlot.classList.remove('dragging'); 
+        dragHeadingNumeral = null; 
+    }
+    function onDragOver(e) { 
+        e.preventDefault(); 
+        const dropSlot = e.target.closest('.drop-slot-passage'); 
+        if(dropSlot) dropSlot.classList.add('drag-over'); 
+        const container = e.target.closest('#drag-headings-container'); 
+        if(container) e.preventDefault(); 
+    }
+    function onDragLeave(e) { 
+        const dropSlot = e.target.closest('.drop-slot-passage'); 
+        if(dropSlot) dropSlot.classList.remove('drag-over'); 
+    }
+    function onDrop(e) { 
+        e.preventDefault(); 
+        const dropSlot = e.target.closest('.drop-slot-passage'); 
+        if(dropSlot) { 
+            dropSlot.classList.remove('drag-over'); 
+            const newNumeral = dragHeadingNumeral || e.dataTransfer.getData("text/plain"); 
+            if(!newNumeral) return; 
+            const paraId = dropSlot.getAttribute('data-para'); 
+            const oldNumeral = user[`q${paraId}`]; 
+            if(oldNumeral === newNumeral) return; 
+            if(oldNumeral && oldNumeral !== "") addHeadingCardToList(oldNumeral); 
+            const draggedCard = document.querySelector(`.heading-drag[data-heading-num="${newNumeral}"]`); 
+            if(draggedCard && draggedCard.parentNode) draggedCard.remove(); 
+            user[`q${paraId}`] = newNumeral; 
+            const fullText = headingFullTexts.find(h => h.numeral === newNumeral)?.text || newNumeral; 
+            dropSlot.innerHTML = fullText; 
+            dropSlot.classList.add('filled'); 
+            dropSlot.setAttribute('draggable', 'true'); 
+            return; 
+        } 
+        const container = e.target.closest('#drag-headings-container'); 
+        if(container) { 
+            const headingNum = dragHeadingNumeral || e.dataTransfer.getData("text/plain"); 
+            if(!headingNum) return; 
+            let paraToClear = null; 
+            for(let i=14;i<=19;i++) if(user[`q${i}`] === headingNum) { paraToClear = i; break; } 
+            if(paraToClear) { 
+                user[`q${paraToClear}`] = ""; 
+                const slot = document.getElementById(`drop-${paraToClear}`); 
+                if(slot) { 
+                    slot.innerHTML = `<strong>${paraToClear}</strong>`; 
+                    slot.classList.remove('filled'); 
+                    slot.setAttribute('draggable', 'false'); 
+                } 
+                addHeadingCardToList(headingNum); 
+            } 
+        } 
+    }
+    function addHeadingCardToList(numeral) { 
+        const container = document.getElementById('drag-headings-container'); 
+        if(!container) return; 
+        if(container.querySelector(`.heading-drag[data-heading-num="${numeral}"]`)) return; 
+        const headingData = headingFullTexts.find(h => h.numeral === numeral); 
+        if(!headingData) return; 
+        const card = document.createElement('div'); 
+        card.className = 'heading-drag'; 
+        card.setAttribute('draggable', 'true'); 
+        card.setAttribute('data-heading-num', numeral); 
+        card.textContent = headingData.text; 
+        card.addEventListener('dragstart', onDragStart); 
+        card.addEventListener('dragend', onDragEnd); 
+        container.appendChild(card); 
+    }
+    function rebuildHeadingsContainer() { 
+        const container = document.getElementById('drag-headings-container'); 
+        if(!container) return; 
+        container.innerHTML = ''; 
+        const usedNumerals = []; 
+        for(let i=14;i<=19;i++) if(user[`q${i}`]) usedNumerals.push(user[`q${i}`]); 
+        headingFullTexts.forEach(h => { 
+            if(!usedNumerals.includes(h.numeral)) { 
+                const card = document.createElement('div'); 
+                card.className = 'heading-drag'; 
+                card.setAttribute('draggable', 'true'); 
+                card.setAttribute('data-heading-num', h.numeral); 
+                card.textContent = h.text; 
+                card.addEventListener('dragstart', onDragStart); 
+                card.addEventListener('dragend', onDragEnd); 
+                container.appendChild(card); 
+            } 
+        }); 
+    }
+    
+    // Detailed explanations for each question
+    function getDetailedExplanation(qNum, userAnswer, correctAnswer) {
+        const isCorrect = (userAnswer === correctAnswer);
+        const correctSymbol = isCorrect ? '✅ Correct' : '❌ Incorrect';
+        if (qNum >= 14 && qNum <= 19) {
+            const paras = {14:'A',15:'B',16:'C',17:'D',18:'E',19:'F'};
+            const paraLetter = paras[qNum];
+            if (qNum === 14) return `${correctSymbol} — Paragraph ${paraLetter} (iv): Many European countries (Norway, Germany, Sweden…) use incineration extensively, which is surprising because burning was traditionally seen as a lazy, polluting option. This matches "A surprising approach to waste disposal by several countries".`;
+            if (qNum === 15) return `${correctSymbol} — Paragraph ${paraLetter} (vii): The paragraph lists justifications: modern filters reduce emissions, incineration prevents long-term landfill impacts, and it deals swiftly with growing waste volumes.`;
+            if (qNum === 16) return `${correctSymbol} — Paragraph ${paraLetter} (vi): Lars Haltbrekken from Norway argues that incineration plants create demand, force waste imports, and don't stimulate reducing/reusing/recycling — clear arguments against incineration.`;
+            if (qNum === 17) return `${correctSymbol} — Paragraph ${paraLetter} (i): New terms like "cradle to cradle" and "zero waste" replace the old "cradle to grave", reflecting changed attitudes to waste.`;
+            if (qNum === 18) return `${correctSymbol} — Paragraph ${paraLetter} (v): Discusses difficult choices: food waste, supermarket overstocking, brand damage vs disposal costs — "Difficult choices for individuals and businesses".`;
+            if (qNum === 19) return `${correctSymbol} — Paragraph ${paraLetter} (ii): Mentions unexpected developments (e-waste), past vs future recycling trends, behaviour changes — "Fundamental changes in behaviour".`;
+        }
+        if (qNum === 20) return `${correctSymbol} — Ted Michaels says output from incinerators is "minuscule" and technology has evolved, supporting opinion F (incineration relatively harmless).`;
+        if (qNum === 21) return `${correctSymbol} — Joergen Fenhann states "The more you develop, the more you produce, buy and throw away" → links consumerism to higher waste (opinion C).`;
+        if (qNum === 22) return `${correctSymbol} — Joan Marc Simon says without right mechanisms, recyclable products won't be properly treated → Proper systems needed for recycling (opinion D).`;
+        if (qNum === 23) return `${correctSymbol} — Tim Burns explains supermarkets keep stocked even without demand, disposal cost less than brand damage → reducing waste affects profits (opinion G).`;
+        if (qNum === 24) return `${correctSymbol} — Paragraph F: "Nobody would have said there would be so much electronic waste." → answer 'electronic'.`;
+        if (qNum === 25) return `${correctSymbol} — Paragraph F: "We need to look at whether it's business that drives consumers" → answer 'business'.`;
+        if (qNum === 26) return `${correctSymbol} — Paragraph F: "You need government to play a leadership role" → answer 'government'.`;
+        return `${correctSymbol} — Correct answer: ${correctAnswer}.`;
+    }
+    
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container'); if(!container) return;
+        let headingsHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 14–19 (Matching Headings)</div><div style="margin-bottom:8px; font-size:0.7rem;"><i class="fas fa-hand-pointer"></i> Drag headings onto paragraphs. Drag from a paragraph back to the list to remove.</div><div class="headings-container" id="drag-headings-container"></div></div>`;
+        let peopleHtml = `<div class="quiz-card"><div class="section-title">👥 Questions 20–23 (Matching Opinions)</div><div class="opinion-list-box"><ul style="list-style:none; display:flex; flex-wrap:wrap; gap:8px;">${opinionFull.map(o => `<li style="background:#eef2fa; border-radius:40px; padding:4px 12px; font-size:0.7rem;">${o}</li>`).join('')}</ul></div><table class="people-match-table"><tbody>`;
+        const peopleList = [{ name: "Ted Michaels", q: 20 },{ name: "Joergen Fenhann", q: 21 },{ name: "Joan Marc Simon", q: 22 },{ name: "Tim Burns", q: 23 }];
+        for (let p of peopleList) { 
+            peopleHtml += `<tr><td style="font-weight:700;"><strong>${p.q}.</strong> ${p.name}</td><td><select id="people-${p.q}" data-q="${p.q}" class="people-select" ${submitted ? 'disabled' : ''}><option value="">-- Select letter --</option>${opinionLetters.map(l => `<option value="${l}" ${user[`q${p.q}`] === l ? 'selected' : ''}>${l}</option>`).join('')}</select></td><td colspan="2"><div id="exp-${p.q}" class="explanation-box"></div></td></tr>`; 
+        }
+        peopleHtml += `</tbody></table></div>`;
+        let summaryHtml = `<div class="quiz-card"><div class="section-title">📝 Questions 24–26 (Summary Completion)</div><div style="background:#f0f4fa; padding:12px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;"><i class="fas fa-info-circle"></i> Complete the summary using <strong>ONE WORD ONLY</strong> from the passage.</div><div style="font-size:0.73rem; line-height:1.6;">Richard Fisher points out that the pace of consumerism has increased more quickly than was predicted. There has been unexpected growth in waste from <span class="summary-input"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span> products. He suggests that the need to protect the environment should be linked to basic values, and adds that it might be better if consumers had more influence over <span class="summary-input"><input type="text" id="inp-25" placeholder="25" ${submitted ? 'disabled' : ''} value="${user.q25}"></span> and more direction was provided by <span class="summary-input"><input type="text" id="inp-26" placeholder="26" ${submitted ? 'disabled' : ''} value="${user.q26}"></span>.</div><div id="exp-summary" class="explanation-box"></div></div>`;
+        container.innerHTML = headingsHtml + peopleHtml + summaryHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        rebuildHeadingsContainer();
+        for(let i=14;i<=19;i++) { 
+            const slot = document.getElementById(`drop-${i}`); 
+            if(slot) { 
+                if(user[`q${i}`]) { 
+                    const fullText = headingFullTexts.find(h => h.numeral === user[`q${i}`])?.text || user[`q${i}`]; 
+                    slot.innerHTML = fullText; 
+                    slot.classList.add('filled'); 
+                    slot.setAttribute('draggable', 'true'); 
+                } else { 
+                    slot.innerHTML = `<strong>${i}</strong>`; 
+                    slot.classList.remove('filled'); 
+                    slot.setAttribute('draggable', 'false'); 
+                } 
+            } 
+        }
+        document.querySelectorAll('.drop-slot-passage').forEach(slot => { 
+            slot.removeEventListener('dragover', onDragOver); slot.removeEventListener('dragleave', onDragLeave); slot.removeEventListener('drop', onDrop); slot.removeEventListener('dragstart', onDragStart); slot.removeEventListener('dragend', onDragEnd); 
+            slot.addEventListener('dragover', onDragOver); slot.addEventListener('dragleave', onDragLeave); slot.addEventListener('drop', onDrop); slot.addEventListener('dragstart', onDragStart); slot.addEventListener('dragend', onDragEnd); 
+        });
+        const headingsContainer = document.getElementById('drag-headings-container'); 
+        if(headingsContainer) { headingsContainer.addEventListener('dragover', (e) => e.preventDefault()); headingsContainer.addEventListener('drop', onDrop); }
+        if(!submitted) { 
+            for(let i=20;i<=23;i++) document.getElementById(`people-${i}`)?.addEventListener('change', (e) => { user[`q${i}`] = e.target.value; }); 
+            for(let i=24;i<=26;i++) document.getElementById(`inp-${i}`)?.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim().toLowerCase(); }); 
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz); 
+        } else evaluateQuiz();
+    }
+    
+    function evaluateQuiz() { 
+        submitted = true; 
+        let totalScore = 0; 
+        for(let i=14;i<=19;i++) { 
+            const ok = (user[`q${i}`] === correctMap[`q${i}`]); 
+            if(ok) totalScore++; 
+            const expDiv = document.getElementById(`exp-${i}`) || (()=>{ const nd = document.createElement('div'); nd.id = `exp-${i}`; nd.className = 'explanation-box'; document.getElementById(`drop-${i}`)?.parentElement?.parentElement?.appendChild(nd); return nd; })(); 
+            if(expDiv) expDiv.innerHTML = getDetailedExplanation(i, user[`q${i}`] || '(none)', correctMap[`q${i}`]), expDiv.classList.add('show'); 
+        } 
+        for(let i=20;i<=23;i++) { 
+            const ok = (user[`q${i}`] === correctMap[`q${i}`]); 
+            if(ok) totalScore++; 
+            const expDiv = document.getElementById(`exp-${i}`); 
+            if(expDiv) expDiv.innerHTML = getDetailedExplanation(i, user[`q${i}`] || 'none', correctMap[`q${i}`]), expDiv.classList.add('show'); 
+        } 
+        let summaryScore = 0, sumHtml = ""; 
+        for(let i=24;i<=26;i++) { 
+            const ok = (user[`q${i}`] === correctMap[`q${i}`]); 
+            if(ok) summaryScore++; 
+            sumHtml += `<p><strong>${i}.</strong> Your: "${user[`q${i}`] || 'blank'}" → ${ok ? '✓ Correct' : '✗ Wrong (correct: '+correctMap[`q${i}`]+')'}</p><div class="word-detail">${getDetailedExplanation(i, user[`q${i}`] || '', correctMap[`q${i}`])}</div>`; 
+        } 
+        totalScore += summaryScore; 
+        const sumExp = document.getElementById('exp-summary'); 
+        if(sumExp) sumExp.innerHTML = `<strong>📋 Summary results (24-26)</strong>${sumHtml}`, sumExp.classList.add('show'); 
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`; 
+        document.querySelectorAll('select, input, .heading-drag, .drop-slot-passage').forEach(el => { if(el.id !== 'resetQuizBtn') el.disabled = true; }); 
+        document.querySelectorAll('.heading-drag').forEach(el => el.setAttribute('draggable', 'false')); 
+        const sb = document.getElementById('submitBtn'); if(sb) sb.disabled = true; 
+    }
+    function resetAll() { 
+        user = { q14:"",q15:"",q16:"",q17:"",q18:"",q19:"", q20:"",q21:"",q22:"",q23:"", q24:"",q25:"",q26:"" }; 
+        submitted = false; 
+        renderQuiz(); 
+        document.getElementById('scoreDisplay').innerText = "0 / 13"; 
+    }
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
